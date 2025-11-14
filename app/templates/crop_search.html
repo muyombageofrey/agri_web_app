@@ -1,0 +1,7 @@
+<h1>Search Crop</h1>
+<form method="POST">
+    <input type="text" name="crop_name" placeholder="Enter crop name" required>
+    <button type="submit">Search</button>
+</form>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<a href="{{ url_for('main.home') }}">Back Home</a>

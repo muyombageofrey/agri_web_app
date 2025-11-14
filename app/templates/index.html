@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriWeb - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f9f7;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: #4CAF50;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Image */
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .hero img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature h2 {
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+
+        .feature p {
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .features {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .feature {
+                flex: 1 1 calc(50% - 20px);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .feature {
+                flex: 1 1 calc(33% - 20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav>
+        <a href="{{ url_for('main.home') }}" class="logo">AgriWeb</a>
+        <ul>
+            <li><a href="{{ url_for('main.home') }}">Home</a></li>
+            <li><a href="{{ url_for('main.register') }}">Register</a></li>
+            <li><a href="{{ url_for('main.login') }}">Login</a></li>
+            <li><a href="{{ url_for('main.crops') }}">Crops</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- Hero Image -->
+    <div class="hero">
+        <img src="{{ url_for('static', filename='img/farm image.jpg') }}" alt="Farm Image">
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+        <div class="feature">
+            <h2>Crop Information</h2>
+            <p>Learn about different crops grown in Arua, their uses, and best practices for cultivation.</p>
+        </div>
+        <div class="feature">
+            <h2>Weather Updates</h2>
+            <p>Get real-time weather information to plan your agricultural activities efficiently.</p>
+        </div>
+        <div class="feature">
+            <h2>Community Tips</h2>
+            <p>Connect with local farmers in Arua and share tips for better productivity and crop yield.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 AgriWeb. All rights reserved.
+    </footer>
+</body>
+
+</html>
